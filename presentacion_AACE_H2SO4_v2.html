@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Evaluación Económica AACE 5/4/3 | Planta H2SO4 500 TPD</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--d:#064e3b;--p:#065f46;--m:#047857;--l:#ecfdf5;--b:#a7f3d0;--t:#0f172a;--mu:#475569;--g:#cbd5e1}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:#e2e8f0;color:#1e293b;height:100vh;overflow:hidden}
+#pb{position:fixed;top:0;left:0;height:5px;background:linear-gradient(90deg,var(--d),#10b981);transition:width .3s;z-index:9}
+.slide{position:absolute;inset:0;background:#fff;border-top:6px solid var(--d);padding:1.6rem 2.8rem 3.4rem;display:none;flex-direction:column;gap:.8rem;overflow-y:auto}
+.slide.on{display:flex}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;border-bottom:2.5px solid var(--d);padding-bottom:.6rem}
+.badge{background:var(--d);color:#fff;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:.2rem .6rem;border-radius:3px;display:inline-block;margin-bottom:.3rem}
+h2{font-size:clamp(1.25rem,2.2vw,1.65rem);font-weight:800;color:var(--d)}
+.sub{font-size:.85rem;color:var(--mu)}
+.meta{font-family:'JetBrains Mono',monospace;font-size:.76rem;color:var(--p);background:var(--l);border:1px solid var(--b);padding:.4rem .7rem;border-radius:4px;text-align:right;white-space:nowrap}
+.g2,.g3{display:grid;gap:1rem}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:900px){.g2,.g3{grid-template-columns:1fr}}
+.c,.ct{border-radius:6px;padding:.9rem 1.1rem;border:1px solid var(--g);border-top:3.5px solid var(--p);background:#f8fafc}
+.ct{background:var(--l);border-color:var(--b);border-top-color:var(--d)}
+.cn{font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--d);border-bottom:1px solid #e2e8f0;padding-bottom:.3rem;margin-bottom:.5rem}
+.kv{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:1.5rem;color:var(--d)}.ks{font-size:.78rem;color:var(--mu)}
+table{width:100%;border-collapse:collapse;font-size:.8rem;border:1px solid var(--g);background:#fff}
+th{background:var(--d);color:#fff;text-align:left;padding:.45rem .6rem;border:1px solid #043927}
+td{padding:.38rem .6rem;border:1px solid var(--g)}tbody tr:nth-child(even){background:#f8fafc}
+.n{font-family:'JetBrains Mono',monospace;text-align:right;font-weight:600}
+.hl td{background:#d1fae5!important;font-weight:800;color:var(--d)}
+.f{background:var(--l);border-left:4px solid var(--d);padding:.55rem .9rem;font-family:'JetBrains Mono',monospace;font-size:.85rem;font-weight:700;color:var(--d);margin:.4rem 0}
+ul{list-style:none;display:flex;flex-direction:column;gap:.4rem;font-size:.83rem}
+li{padding-left:1rem;position:relative;line-height:1.4}li::before{content:"▪";position:absolute;left:0;color:var(--m)}
+.flow{display:flex;gap:.4rem;align-items:center;flex-wrap:wrap;font-size:.75rem;text-align:center}
+.flow div{background:#fff;border:1.5px solid var(--d);border-radius:4px;padding:.4rem .5rem;font-weight:700;color:var(--d)}
+.flow span{color:var(--d);font-weight:800}
+.zone{border:2px dashed var(--d);border-radius:6px;padding:.6rem;background:#f8fafc}
+.zone .in{border:2px solid var(--m);background:var(--l);border-radius:6px;padding:.6rem;margin:.4rem 0}
+.bar{height:16px;background:#e2e8f0;border:1px solid var(--g);border-radius:4px;position:relative;margin:.2rem 0 .5rem}
+.bar i{position:absolute;top:0;bottom:0;border-radius:3px}
+.bl{display:flex;justify-content:space-between;font-size:.78rem}
+input[type=range]{width:100%;accent-color:var(--d)}
+.ft{margin-top:auto;display:grid;grid-template-columns:1.3fr 1.7fr .8fr;border:1.5px solid var(--d);font-size:.7rem}
+.ft>div{padding:.35rem .6rem}.fl{background:var(--d);color:#fff;font-weight:700}.fc{border-inline:1px solid var(--d)}
+.fr{background:var(--l);font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--d);text-align:right}
+#nav{position:fixed;bottom:.5rem;right:1rem;display:flex;gap:.4rem;align-items:center;z-index:9}
+#nav button{background:var(--d);color:#fff;border:0;border-radius:4px;padding:.3rem .8rem;font-weight:600;cursor:pointer}
+#nav span{font:700 .75rem 'JetBrains Mono',monospace;color:var(--d);background:var(--l);border:1px solid var(--d);padding:.28rem .5rem;border-radius:4px}
+.notes{display:none}
+#np{display:none;position:fixed;left:1rem;bottom:.5rem;max-width:55vw;background:#0f172a;color:#e2e8f0;font-size:.8rem;line-height:1.4;padding:.6rem .9rem;border-radius:6px;z-index:9}
+#np.show{display:block}
+@media print{body{overflow:visible;height:auto}.slide{display:flex!important;position:relative;page-break-after:always;min-height:100vh}#nav,#pb,#np{display:none}}
+</style></head><body>
+<div id="pb"></div>
+
+<!-- 1 BOE -->
+<section class="slide on" data-n="1" data-min="2" data-tag="BOE: BASE DE ESTIMACIÓN" data-cite="AACE (2020, RP 18R-97); Davenport et al. (2006); Sinnott & Towler (2020)">
+<div class="hd"><div><span class="badge">1 de 7 • Base de Estimación (BOE)</span><h2>Planta de H₂SO₄ 500 TPD — Proceso DCDA 3+1, Cartagena</h2><p class="sub">Define alcance, capacidad, ubicación, moneda/año, ISBL/OSBL, balances y equipos</p></div>
+<div class="meta">USD 2026 • CEPCI 810.0<br>345 d/año (8,280 h)</div></div>
+<div class="g2" style="grid-template-columns:1.1fr .9fr">
+<div style="display:flex;flex-direction:column;gap:.7rem">
+<div class="g3">
+<div class="ct"><div class="cn">Capacidad</div><div class="kv">500 TPD</div><div class="ks">172,500 t/año H₂SO₄ 98.4%</div></div>
+<div class="ct"><div class="cn">Materia prima</div><div class="kv">56,925 t/a</div><div class="ks">S elemental (0.33 t/t)</div></div>
+<div class="ct"><div class="cn">Vapor HP 40 bar</div><div class="kv">28.5 t/h</div><div class="ks">24.0 t/h neto exportado</div></div></div>
+<div class="c"><div class="cn">Balances M&E (resumen)</div><table><thead><tr><th>Corriente</th><th class="n">Valor</th><th>Base</th></tr></thead><tbody>
+<tr><td>S → SO₂ → SO₃ (conv. 99.7%)</td><td class="n">7.1 t/h S</td><td>8,280 h/año</td></tr>
+<tr><td>H₂SO₄ 98.4% producido</td><td class="n">20.8 t/h</td><td>500 t/d ÷ 24</td></tr>
+<tr><td>Vapor: bruto − autoconsumo</td><td class="n">28.5 − 4.5</td><td>1.15 t/t neto</td></tr></tbody></table></div>
+<div class="c"><div class="cn">Supuestos y exclusiones</div><ul>
+<li><b>Exclusiones:</b> terreno (arriendo Mamonal), turbogenerador, impuesto de renta.</li>
+<li><b>Fuentes:</b> precios S $145/t y ácido $165/t (2026, por soportar con cotización/reporte de mercado).</li></ul></div></div>
+<div class="c"><div class="cn">Límites de batería</div>
+<div class="zone"><b style="font-size:.75rem;color:var(--d)">OSBL — TK-301A/B (cubeto 110%), CT-401, SE-501, NP-601, SC-101 (50 m), CR-501</b>
+<div class="in"><b style="font-size:.75rem;color:var(--p)">ISBL — DCDA 500 TPD</b>
+<div class="flow" style="margin-top:.4rem"><div>TK-201 S</div><span>→</span><div>B-101 Horno</div><span>→</span><div>WHB-101</div><span>→</span><div>R-101 (4 lechos)</div><span>→</span><div>T-201/202</div></div>
+<div class="ks" style="margin-top:.4rem">+ T-101 secado, BL-101, HX-101/103, TK-101, bombas • SIS SIL-2 (2oo3)</div></div></div>
+<p class="ks" style="margin-top:.4rem">Entregables de soporte: PFD-500TPD-001, PID-500TPD-R101/TK101, PP-500TPD-001.</p></div></div>
+<div class="ft"></div>
+<aside class="notes">Presente capacidad, sitio, año base y límites ISBL/OSBL. Enfatice que los balances cierran y que lo excluido está explícito. 2 min.</aside></section>
+
+<!-- 2 CLASE 5 -->
+<section class="slide" data-n="2" data-min="2" data-tag="CLASE 5 — ORDEN DE MAGNITUD" data-cite="Sinnott & Towler (2020, Tablas 6.4 y 6.7); Turton et al. (2018); AACE (2020)">
+<div class="hd"><div><span class="badge">2 de 7 • Clase 5</span><h2>Analogía, escalamiento por capacidad y ajuste temporal/local</h2><p class="sub">Definición 0–2% • método paramétrico • rango −30% / +50%</p></div>
+<div class="meta"><b style="font-size:1.1rem">$51.08 MM USD</b><br>Rango: $35.8 – $76.6 MM</div></div>
+<div class="g2"><div class="c"><div class="cn">Modelo y justificación</div>
+<div class="f">C₂ = C₁·(S₂/S₁)ⁿ · (CEPCI₂₀₂₆/CEPCI₂₀₁₈) · F_L</div>
+<ul><li><b>Análoga (C₁):</b> DCDA azufre, 1,000 TPD, USGC 2018, ISBL $42.50 MM (Turton et al., 2018). <i>Limitación: costo de referencia no es cotización.</i></li>
+<li><b>n = 0.65</b> (procesos continuos; rango típico 0.6–0.7 → afecta ±$2 MM).</li>
+<li><b>CEPCI:</b> 810.0 / 603.1 = 1.3431.</li>
+<li><b>F_L = 1.08</b> Cartagena vs USGC (interpolado T. 6.7 entre México 1.03 y Brasil 1.14).</li>
+<li><b>Limitación de comparabilidad:</b> la análoga no discrimina aleaciones especiales ni SIS SIL-2; por eso la Clase 4 sube.</li></ul></div>
+<div style="display:flex;flex-direction:column;gap:.7rem"><table><thead><tr><th>Etapa</th><th>Parámetro</th><th class="n">MM USD</th></tr></thead><tbody>
+<tr><td>ISBL análoga 1,000 TPD</td><td>USGC 2018</td><td class="n">42.50</td></tr>
+<tr><td>Escalado a 500 TPD</td><td>0.5^0.65 = 0.6373</td><td class="n">27.08</td></tr>
+<tr><td>Actualización a 2026</td><td>×1.3431</td><td class="n">36.38</td></tr>
+<tr><td>Localización Cartagena</td><td>×1.08</td><td class="n">39.29</td></tr>
+<tr><td>OSBL (30% ISBL)</td><td>T. 6.4</td><td class="n">11.79</td></tr>
+<tr class="hl"><td colspan="2">CAPEX Clase 5 (FCI)</td><td class="n">51.08</td></tr></tbody></table>
+<div class="ct"><div class="cn">Incertidumbre AACE Clase 5</div>
+<div class="bar"><i style="left:0;width:100%;background:#a7f3d0"></i><i style="left:46.7%;width:3px;background:var(--d)"></i></div>
+<div class="bl"><span>−30%: $35.76</span><b>Base $51.08</b><span>+50%: $76.62</span></div></div></div></div>
+<div class="ft"></div>
+<aside class="notes">Muestre la ecuación y cada factor. Reconozca la limitación: la análoga no incluye aleaciones ni SIL-2. 2 min.</aside></section>
+
+<!-- 3 CLASE 4 -->
+<section class="slide" data-n="3" data-min="2.5" data-tag="CLASE 4 — MÉTODO FACTORIAL" data-cite="Sinnott & Towler (2020, Tablas 6.4–6.6); Louie (2008)">
+<div class="hd"><div><span class="badge">3 de 7 • Clase 4</span><h2>Dimensionamiento de equipos (PEC) y factores de instalación</h2><p class="sub">Cₑ = a + b·Sⁿ (T. 6.6) × fₘ • rango −20% / +30%</p></div>
+<div class="meta"><b style="font-size:1.1rem">$82.98 MM USD</b><br>Rango: $66.4 – $107.9 MM</div></div>
+<div class="g2" style="grid-template-columns:1.25fr .75fr"><table><thead><tr><th>Tag</th><th>Equipo</th><th>Tamaño S</th><th>Material (fₘ)</th><th class="n">PEC 2026</th></tr></thead><tbody>
+<tr><td>B-101</td><td>Horno de azufre</td><td>42.0 MW</td><td>AC+refract. 1.25</td><td class="n">$3,837,900</td></tr>
+<tr><td>BL-101</td><td>Soplador de aire</td><td>1,650 kW</td><td>Acero C 1.00</td><td class="n">$3,067,100</td></tr>
+<tr><td>R-101</td><td>Convertidor 4 lechos</td><td>95,000 kg</td><td>SS304H 1.30</td><td class="n">$1,849,000</td></tr>
+<tr><td>T-201/202</td><td>Torres absorción</td><td>78,000 kg</td><td>SS316 1.50</td><td class="n">$1,644,800</td></tr>
+<tr><td>HX-101/103</td><td>Gas-gas (3)</td><td>1,450 m²</td><td>SS304/316 1.30</td><td class="n">$1,053,600</td></tr>
+<tr><td>T-101</td><td>Torre de secado</td><td>42,000 kg</td><td>AC+ladrillo 1.40</td><td class="n">$845,400</td></tr>
+<tr><td>WHB-101</td><td>Caldera 40 bar</td><td>28.5 t/h</td><td>Aleado 1.30</td><td class="n">$731,200</td></tr>
+<tr><td>Otros 5</td><td>TK-201, TK-101, P-101, E-101, SC-101</td><td>varios</td><td>1.15–1.55 (Hastelloy C-276 en TK-101)</td><td class="n">$1,587,400</td></tr>
+<tr class="hl"><td colspan="4">TOTAL PEC (base 2026)</td><td class="n">$14,616,400</td></tr></tbody></table>
+<div class="c"><div class="cn">Cascada factorial (MM USD)</div>
+<table><tbody>
+<tr><td>PEC</td><td class="n">14.62</td></tr>
+<tr><td>Tuberías 0.80·PEC</td><td class="n">11.69</td></tr>
+<tr><td>Instrumentación/SIS 0.35</td><td class="n">5.12</td></tr>
+<tr><td>Montaje + civil 0.60</td><td class="n">8.76</td></tr>
+<tr><td>Eléctr. + estruct. + aisl. 0.50</td><td class="n">7.30</td></tr>
+<tr><td><b>ISBL EE.UU. = 3.25·PEC</b></td><td class="n">47.49</td></tr>
+<tr><td>× F_L ajuste Col. 0.96*</td><td class="n">45.59</td></tr>
+<tr><td>OSBL 30%</td><td class="n">13.68</td></tr>
+<tr><td>Subtotal ISBL+OSBL</td><td class="n">59.27</td></tr>
+<tr><td>Ingeniería EPC 25%</td><td class="n">14.82</td></tr>
+<tr><td>Contingencia 15%</td><td class="n">8.89</td></tr>
+<tr class="hl"><td>CAPEX Clase 4</td><td class="n">82.98</td></tr></tbody></table>
+<p class="ks" style="margin-top:.3rem">*Factor de mano de obra/instalación local aplicado a la cascada; difiere del F_L=1.08 de la Clase 5 porque aquí los equipos ya están en USD 2026 y solo se ajusta instalación. EPC y contingencia se calculan sobre ISBL+OSBL. Factor global = 5.68×PEC.</p></div></div>
+<div class="ft"></div>
+<aside class="notes">Explique que los PEC salen de correlaciones y materiales fₘ; la cascada suma tuberías, instrumentación, montaje. Justifique por qué el factor global (5.68) es alto: aleaciones + SIS. 2.5 min.</aside></section>
+
+<!-- 4 CLASE 3 -->
+<section class="slide" data-n="4" data-min="3" data-tag="CLASE 3 — PRESUPUESTO WBS Y OPEX" data-cite="Turton et al. (2018); Zhang et al. (2019); AACE (2020)">
+<div class="hd"><div><span class="badge">4 de 7 • Clase 3</span><h2>Presupuesto por partidas, OPEX y capital de trabajo</h2><p class="sub">Basado en PFD, P&ID preliminares, hojas de datos y precios unitarios Cartagena 2026 • rango −10% / +15%</p></div>
+<div class="meta"><b style="font-size:1.1rem">FCI $73.58 MM</b><br>Inversión total $86.83 MM</div></div>
+<div class="g2"><div style="display:flex;flex-direction:column;gap:.7rem"><table><thead><tr><th>WBS</th><th>Partida</th><th class="n">MM USD</th><th class="n">%</th></tr></thead><tbody>
+<tr><td>01/02</td><td>Equipos (PEC) + catalizador V₂O₅/Cs</td><td class="n">15.49</td><td class="n">21.1</td></tr>
+<tr><td>03/04</td><td>Tuberías + SIS SIL-2 (2oo3)</td><td class="n">15.05</td><td class="n">20.5</td></tr>
+<tr><td>05/06</td><td>Civil, cubeto 110%, montaje, SE-501</td><td class="n">13.95</td><td class="n">19.0</td></tr>
+<tr><td>07</td><td>OSBL (TK-301, CT-401, NP-601, SC-101)</td><td class="n">12.20</td><td class="n">16.6</td></tr>
+<tr><td>08/09</td><td>EPCM 18% + contingencia 10%</td><td class="n">16.89</td><td class="n">22.9</td></tr>
+<tr class="hl"><td colspan="2">FCI Clase 3</td><td class="n">73.58</td><td class="n">100</td></tr>
+<tr><td>10/11</td><td>Arranque 3% + capital de trabajo 15% del FCI</td><td class="n">13.25</td><td class="n">—</td></tr></tbody></table>
+<div class="c"><div class="cn">Contraste de precios (PEC)</div><table><thead><tr><th>Equipo</th><th class="n">Correlación</th><th class="n">Cotización</th><th class="n">Δ</th></tr></thead><tbody>
+<tr><td>BL-101</td><td class="n">3.07</td><td class="n">[anexo]</td><td class="n">—</td></tr><tr><td>R-101</td><td class="n">1.85</td><td class="n">[anexo]</td><td class="n">—</td></tr></tbody></table>
+<p class="ks">Completar con cotizaciones de los equipos de largo plazo (Anexo C).</p></div></div>
+<div style="display:flex;flex-direction:column;gap:.7rem"><table><thead><tr><th>OPEX (172,500 t/a)</th><th class="n">MM USD/a</th><th class="n">USD/t</th></tr></thead><tbody>
+<tr><td>Variable: azufre 0.33 t/t @ $145</td><td class="n">8.25</td><td class="n">47.85</td></tr>
+<tr><td>Variable: servicios, químicos, catalizador</td><td class="n">1.46</td><td class="n">8.46</td></tr>
+<tr><td>Fijo: mano de obra, mant. 3.5%, seguros</td><td class="n">5.07</td><td class="n">29.37</td></tr>
+<tr><td><b>Crédito vapor 1.15 t/t @ $14/t</b></td><td class="n">−2.78</td><td class="n">−16.10</td></tr>
+<tr class="hl"><td>OPEX NETO</td><td class="n">12.00</td><td class="n">69.58</td></tr></tbody></table>
+<div class="g3"><div class="ct"><div class="cn">EBITDA</div><div class="kv" style="font-size:1.1rem">$16.46 M</div><div class="ks">Ingreso $28.46 M</div></div>
+<div class="ct"><div class="cn">VPN 10%</div><div class="kv" style="font-size:1.1rem">$14.82 M</div><div class="ks">10 años</div></div>
+<div class="ct"><div class="cn">TIR / Payback</div><div class="kv" style="font-size:1.1rem">14.2%</div><div class="ks">4.47 años</div></div></div>
+<p class="ks">Indicadores antes de impuestos (renta excluida del alcance); con impuestos la TIR disminuye.</p></div></div>
+<div class="ft"></div>
+<aside class="notes">Recorra el WBS, destaque contingencia justificada, separe OPEX fijo/variable y mencione el crédito de vapor. Aclare que los indicadores son pre-impuestos. 3 min.</aside></section>
+
+<!-- 5 COMPARACIÓN -->
+<section class="slide" data-n="5" data-min="2.5" data-tag="RECONCILIACIÓN E INCERTIDUMBRE" data-cite="AACE (2020, RP 18R-97); Sinnott & Towler (2020)">
+<div class="hd"><div><span class="badge">5 de 7 • Comparación 5 / 4 / 3</span><h2>Convergencia de estimaciones y sensibilidad</h2><p class="sub">Diferencias, incertidumbre residual y decisiones de diseño</p></div>
+<div class="meta">C5 $51.08 → C4 $82.98 → C3 $73.58 MM</div></div>
+<div class="g2"><div class="c"><div class="cn">CAPEX (FCI) y rango AACE (escala 0–110 MM)</div>
+<div class="bl"><span><b>Clase 5</b> −30/+50%</span><b>$51.08</b></div><div class="bar"><i style="left:32.5%;width:36.9%;background:#94a3b8"></i><i style="left:46.4%;width:3px;background:#0f172a"></i></div>
+<div class="bl"><span><b>Clase 4</b> −20/+30%</span><b>$82.98</b></div><div class="bar"><i style="left:60.4%;width:37.5%;background:#34d399"></i><i style="left:75.4%;width:3px;background:#0f172a"></i></div>
+<div class="bl"><span><b>Clase 3</b> −10/+15%</span><b>$73.58</b></div><div class="bar"><i style="left:60.2%;width:16.7%;background:var(--d)"></i><i style="left:66.9%;width:3px;background:#fff"></i></div>
+<ul><li><b>5 → 4 (+$31.90 MM):</b> aleaciones (Hastelloy, SS304H), SIS SIL-2 (2oo3) por HAZOP y cascada completa; la análoga los subestimaba.</li>
+<li><b>4 → 3 (−$9.40 MM):</b> tarifas locales de montaje/obra civil y Plot Plan compacto; contingencia baja de 15% a 10% al aumentar definición.</li>
+<li><b>Decisión:</b> los rangos de C3 y C4 se solapan; se adopta C3 ($73.58 MM) como presupuesto de autorización.</li></ul></div>
+<div class="ct"><div class="cn">Simulador de sensibilidad</div>
+<div class="bl"><span>Precio H₂SO₄: <b id="la">$165</b>/t</span><span>base 165</span></div><input type="range" id="ra" min="130" max="210" value="165" oninput="sim()">
+<div class="bl"><span>Precio azufre: <b id="ls">$145</b>/t</span><span>base 145</span></div><input type="range" id="rs" min="100" max="220" value="145" oninput="sim()">
+<div class="bl"><span>CAPEX: <b id="lc">0%</b> ($<span id="vc">73.58</span> MM)</span><span>±15%</span></div><input type="range" id="rc" min="-15" max="15" value="0" oninput="sim()">
+<div class="g3" style="margin-top:.5rem"><div class="c" style="text-align:center"><div class="ks">EBITDA</div><div class="kv" id="oe" style="font-size:1.05rem">$16.46 M</div></div>
+<div class="c" style="text-align:center"><div class="ks">Payback</div><div class="kv" id="op" style="font-size:1.05rem">4.47 a</div></div>
+<div class="c" style="text-align:center"><div class="ks">Dictamen</div><div class="kv" id="os" style="font-size:.95rem">VIABLE</div></div></div>
+<p class="ks" style="margin-top:.4rem">Variable crítica: margen ácido − azufre ($20/t de ácido ≈ $3.45 MM/año de EBITDA). Pre-impuestos.</p></div></div>
+<div class="ft"></div>
+<aside class="notes">Explique el cono de incertidumbre y por qué C5→C4 sube. Use el simulador: baje precio del ácido a $140 y muestre cómo cambia el dictamen. 2.5 min.</aside></section>
+
+<!-- 6 CONCLUSIONES -->
+<section class="slide" data-n="6" data-min="1.5" data-tag="CONCLUSIONES Y DECISIONES" data-cite="Zhang et al. (2019); Davenport et al. (2006); Sinnott & Towler (2020)">
+<div class="hd"><div><span class="badge">6 de 7 • Síntesis</span><h2>Conclusiones y decisiones de ingeniería</h2><p class="sub">Integración técnico-económica y hoja de ruta</p></div>
+<div class="meta">TIR 14.2% &gt; WACC 10% (pre-impuestos)</div></div>
+<div class="g3">
+<div class="c"><div class="cn">1. Viabilidad</div><ul><li>FCI Clase 3 <b>$73.58 MM</b>; EBITDA <b>$16.46 MM/año</b>; payback 4.47 años.</li><li>Viable con margen limitado: si el precio del ácido cae bajo ≈ $150/t el payback supera 7.5 años.</li></ul></div>
+<div class="c"><div class="cn">2. Vapor HP</div><ul><li>WHB-101 aporta crédito de <b>−$16.10/t</b> (−18.8% OPEX).</li><li>Sin aprovechar el calor, OPEX ≈ $85.68/t y el payback pasa de 5.6 años.</li></ul></div>
+<div class="c"><div class="cn">3. Seguridad</div><ul><li>Aleaciones y SIS SIL-2 (2oo3) ≈ 8% del FCI; cumplen IEC 61511 y API 752.</li><li>Decisión: mantener la redundancia aunque suba el CAPEX.</li></ul></div></div>
+<div class="ct"><b style="color:var(--d)">Recomendación:</b> aprobar $73.58 MM (FCI) / $86.83 MM (total) para ingeniería básica extendida y cotizaciones firmes de BL-101 y R-101; evaluar con impuestos y turbogenerador en la fase Clase 2.</div>
+<div class="ft"></div>
+<aside class="notes">Cierre con tres mensajes: viable, el vapor es clave, la seguridad no se negocia. Anticipe preguntas: ¿por qué C4>C3?, ¿qué pasa sin vapor?, ¿impuestos? 1.5 min + 3 min de preguntas.</aside></section>
+
+<!-- 7 FUENTES -->
+<section class="slide" data-n="7" data-min="0" data-tag="FUENTES Y TRAZABILIDAD" data-cite="APA 7ª edición">
+<div class="hd"><div><span class="badge">7 de 7 • Fuentes</span><h2>Referencias (APA 7) y registro documental</h2></div><div class="meta">Elaboró: E. González / L. Arias<br>20/11/2026 • Rev. A</div></div>
+<div class="g2" style="grid-template-columns:1.4fr .6fr">
+<div class="c" style="font-size:.78rem;line-height:1.45;display:flex;flex-direction:column;gap:.4rem">
+<p>AACE International. (2020). <i>Cost estimate classification system… process industries</i> (RP 18R-97).</p>
+<p>Davenport, W. G., King, M. J., Rogers, B., &amp; Weissenberger, A. (2006). <i>Sulfuric acid manufacture</i>. Elsevier.</p>
+<p>Louie, D. K. (2008). <i>Handbook of sulphuric acid manufacturing</i> (2nd ed.). DKL Engineering.</p>
+<p>Sinnott, R., &amp; Towler, G. (2020). <i>Chemical engineering design</i> (6th ed.). Butterworth-Heinemann.</p>
+<p>Turton, R., et al. (2018). <i>Analysis, synthesis, and design of chemical processes</i> (5th ed.). Prentice Hall.</p>
+<p>Zhang, X., Man, Y., &amp; Zhou, W. (2019). [verificar título, volumen y DOI]. <i>Journal of Cleaner Production</i>.</p>
+<p>[Añadir ≥ 3 artículos científicos verificables con DOI: ver nota del informe.]</p></div>
+<div class="ct"><div class="cn">Registro documental</div><ul style="font-size:.78rem">
+<li>EST-500TPD-001: informe PDF</li><li>MOD-500TPD-FIN-01: Excel con fórmulas</li><li>PFD-500TPD-001 • PID-500TPD-R101/TK101</li><li>PP-500TPD-001 a 003</li><li>Anexos: fichas, cotizaciones, historial de revisiones</li></ul></div></div>
+<div class="ft"></div>
+<aside class="notes">Mencione solo las fuentes clave y el registro documental. Abra preguntas.</aside></section>
+
+<div id="np"></div>
+<div id="nav"><button onclick="go(-1)">←</button><span id="ct">1 / 7</span><button onclick="go(1)">→</button></div>
+<script>
+const S=[...document.querySelectorAll('.slide')];let i=0;
+S.forEach(s=>{s.querySelector('.ft').innerHTML=`<div class="fl">UNIVERSIDAD DE AMÉRICA • H₂SO₄ 500 TPD<br><span style="font-weight:400;color:#a7f3d0">${s.dataset.tag}</span></div><div class="fc"><b>Citas:</b> ${s.dataset.cite}<br><b>Tiempo sugerido:</b> ${s.dataset.min} min</div><div class="fr">EST-500TPD-001<br>HOJA ${s.dataset.n} DE 7 • REV. A</div>`});
+function show(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,k)=>s.classList.toggle('on',k===i));
+document.getElementById('pb').style.width=(i+1)/S.length*100+'%';document.getElementById('ct').textContent=`${i+1} / ${S.length}`;
+document.getElementById('np').textContent=S[i].querySelector('.notes').textContent}
+function go(d){show(i+d)}
+document.addEventListener('keydown',e=>{if(['ArrowRight',' ','PageDown'].includes(e.key))go(1);if(['ArrowLeft','PageUp'].includes(e.key))go(-1);if(e.key==='n'||e.key==='N')document.getElementById('np').classList.toggle('show')});
+function sim(){const a=+ra.value,s=+rs.value,c=+rc.value;la.textContent='$'+a;ls.textContent='$'+s;lc.textContent=(c>0?'+':'')+c+'%';
+const cap=73.58*(1+c/100);vc.textContent=cap.toFixed(2);
+const e=172500*a/1e6-(3.748+56925*s/1e6);oe.textContent='$'+e.toFixed(2)+' M';
+if(e<=0){op.textContent='N/A';os.textContent='NO VIABLE';os.style.color='#b91c1c';return}
+const p=cap/e;op.textContent=p.toFixed(2)+' a';
+if(p<=5.5){os.textContent='VIABLE';os.style.color='#065f46'}else if(p<=7.5){os.textContent='MARGINAL';os.style.color='#b45309'}else{os.textContent='RIESGO ALTO';os.style.color='#b91c1c'}}
+show(0);
+</script></body></html>
